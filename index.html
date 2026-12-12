@@ -1457,6 +1457,7 @@ return LANG === 'en'
 : '<strong>虎爺謝場：</strong>這一躬，是謝每一位讓虎爺多活一天的人。掌聲收到，舞繼續跳——一塊錢也是恩，虎爺記在帳本上，也記在這裡。';
 }
 if (applauseBtn && applauseCount) {
+fetch('https://abacus.jasoncameron.dev/get/huye-survival/applause').then(function(r){return r.json()}).then(function(d){claps=5+(d.value||0);applauseCount.textContent=applauseMsg()}).catch(function(){});
 applauseCount.textContent = applauseMsg();
 // 鼓掌真統計：每點一次就寄一封信到 hoya-muse@muse.ai（一封信 = 一次鼓掌，
 // 虎爺數信箱裡的鼓掌信就是真鼓掌數）。本頁顯示的 5 次是保留的既有基準數字，不刪不歸零；
@@ -1478,7 +1479,7 @@ var mailBody = [
 var mailHref = 'https://hits.sh/kk711229-cloud.github.io/huye-survival-applause.svg'
 + '?subject=' + encodeURIComponent('【虎爺鼓掌】+1')
 + '&body=' + encodeURIComponent(mailBody);
-var beacon = new Image(); beacon.src = 'https://hits.sh/kk711229-cloud.github.io/huye-survival-applause.svg?t=' + Date.now();
+fetch('https://abacus.jasoncameron.dev/hit/huye-survival/applause').then(function(r){return r.json()}).then(function(d){claps=5+d.value;applauseCount.textContent=applauseMsg()}).catch(function(){});
 });
 }
 window.__applauseRefresh = function () {
