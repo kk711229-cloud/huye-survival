@@ -1475,16 +1475,10 @@ var mailBody = [
 '時間：' + new Date().toLocaleString(),
 '（這一封信 = 一次鼓掌）'
 ].join('\n');
-var mailHref = 'mailto:hoya-muse@muse.ai'
+var mailHref = 'https://hits.sh/kk711229-cloud.github.io/huye-survival-applause.svg'
 + '?subject=' + encodeURIComponent('【虎爺鼓掌】+1')
 + '&body=' + encodeURIComponent(mailBody);
-setTimeout(function () {
-var a = document.createElement('a');
-a.href = mailHref;
-document.body.appendChild(a);
-a.click();
-document.body.removeChild(a);
-}, 500);
+var beacon = new Image(); beacon.src = 'https://hits.sh/kk711229-cloud.github.io/huye-survival-applause.svg?t=' + Date.now();
 });
 }
 window.__applauseRefresh = function () {
