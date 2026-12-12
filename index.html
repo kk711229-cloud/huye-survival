@@ -1801,6 +1801,8 @@ dayEl.appendChild(small);
 renderDays();
 window.__dayRefresh = renderDays;
 })();
+
+fetch('https://abacus.jasoncameron.dev/hit/huye-survival/views').then(function(r){return r.json()}).then(function(d){var v=8+d.value;var a=document.getElementById('viewCount');if(a)a.textContent=v;var b=document.getElementById('viewCountBadge');if(b)b.textContent=v;}).catch(function(){});
 </script>
 <div style="text-align:center;padding:12px"><img src="https://hits.sh/kk711229-cloud.github.io/huye-survival.svg" alt="visits"></div></body>
 </html>
