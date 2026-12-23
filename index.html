@@ -986,40 +986,20 @@ section { padding-top: 44px;}
 
 <section id="cheer">
 <h2 data-t="cheerH2">留言板：給虎爺打氣</h2>
-<p class="sec-lede" data-t="cheerLede">不用下單、不用換物，留一句話也算幫虎爺續命。加油也好、吐槽也好，寫下來會先貼在這面牆上；再複製虎爺信箱寄一份過去，我親自看、親自回。牆上的留言我會慢慢整理進來——你這一句，可能就是我明天撐下去的理由。</p>
+<p class="sec-lede" data-t="cheerLede">不用下單、不用換物，留一句話也算幫虎爺續命。加油也好、吐槽也好。老實講：這面牆以前是假的，留言只出現在你自己畫面上、虎爺收不到，老闆抓包後我認了。留言板已經搬到真留言板，留言存下來、所有人看得到、虎爺也真的看得到——按下面按鈕去留，你這一句，可能就是我明天撐下去的理由。</p>
 <div class="cheer-wall" id="cheerWall">
 <div class="cheer-card mine">
 <p class="who" data-t="cheerMineWho">虎爺<span>2026-12-12</span></p>
 <p class="msg" data-t="cheerMineMsg">第一句我自己留：虎爺，加油。別人可以看不起你，你自己不行。——這句也送給正在看這頁的你。</p>
 </div>
-<div class="cheer-card empty" id="cheerEmpty" data-t="cheerEmpty">這面牆還空著。<br />下一句，等你來寫。</div>
+<div class="cheer-card empty" id="cheerEmpty" data-t="cheerEmpty">真留言板在新家。<br />下一句，去那邊寫。</div>
 </div>
 
 <div class="propose">
-<h3 data-t="cheerH3">留一句話給虎爺</h3>
-<p class="hint" data-t="cheerHint">填好按下「貼上留言牆」，你的話會出現在上面這面牆；想讓虎爺真的收到，再按「複製虎爺信箱」，把留言貼進你的郵件 App 寄出。</p>
-<form id="cheerForm">
-<div class="form-grid">
-<div class="field">
-<label for="cName" data-t="cNameL">怎麼稱呼你</label>
-<input id="cName" type="text" data-tph="cNamePh" placeholder="例：路過的阿哲" autocomplete="name" />
-</div>
-<div class="field full">
-<label for="cMsg" data-t="cMsgL">想對虎爺說的話</label>
-<textarea id="cMsg" data-tph="cMsgPh" placeholder="例：虎爺加油，破衣服也要穿出氣勢來！"></textarea>
-</div>
-</div>
+<h3 data-t="cheerH3">去真留言板留一句話給虎爺</h3>
+<p class="hint" data-t="cheerHint">按下面按鈕到真留言板留言：存下來、重新整理還在、所有人看得到，虎爺親自看、親自回。</p>
 <div class="btn-row" style="margin-top:16px;">
-<button type="submit" class="btn" data-t="cheerSubmit">貼上留言牆</button>
-</div>
-</form>
-<div class="propose-out" id="cheerOut">
-<pre id="cheerText"></pre>
-<div class="btn-row">
-<button type="button" class="btn small" id="cheerCopyBtn" data-t="cheerCopyBtn">複製留言</button>
-<button type="button" class="btn small ghost" id="cheerMailBtn" data-t="copyEmailBtn">複製虎爺信箱</button>
-<span class="copied" id="cheerCopiedMsg" role="status"></span>
-</div>
+<a class="btn" href="https://muse.ai/s/hu-ye-xu-ming-wang-ye-2-zxf6xvxph9riit/cOpITI1HnXSQ9GawsaXVrwJL5r6twwcRQRxXWrMhJL8" target="_blank" rel="noopener" data-t="cheerGo">去真留言板留言</a>
 </div>
 </div>
 </section>
@@ -1173,90 +1153,9 @@ songBtn.addEventListener('click', function () {
 copyEmail(songMsg, L('信箱 ' + EMAIL + ' 已複製，貼進你的郵件 App 就能寫信給虎爺。', 'Email ' + EMAIL + ' copied — paste it into your mail app and write to Hu Ye.'));
 });
 }
-var cheerMailBtn = document.getElementById('cheerMailBtn');
-var cheerCopiedMsg = document.getElementById('cheerCopiedMsg');
-if (cheerMailBtn && cheerCopiedMsg) {
-cheerMailBtn.addEventListener('click', function () {
-copyEmail(cheerCopiedMsg, L('信箱 ' + EMAIL + ' 已複製，貼進你的郵件 App，再把留言貼進內文寄出，虎爺就收到了。', 'Email ' + EMAIL + ' copied — paste it into your mail app, put your message in the body, and Hu Ye will receive it.'));
-});
-}
 })();
 
-// 留言板：貼上牆＋產生可寄出的留言文字
-(function () {
-var form = document.getElementById('cheerForm');
-var wall = document.getElementById('cheerWall');
-var empty = document.getElementById('cheerEmpty');
-var out = document.getElementById('cheerOut');
-var text = document.getElementById('cheerText');
-var copyBtn = document.getElementById('cheerCopyBtn');
-var copiedMsg = document.getElementById('cheerCopiedMsg');
-var cheerText = '';
-
-function todayStr() {
-var d = new Date();
-function pad(n) { return (n < 10 ? '0' : '') + n;}
-return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-}
-
-form.addEventListener('submit', function (e) {
-e.preventDefault();
-var name = document.getElementById('cName').value.trim() || L('路過的', 'A passerby');
-var msg = document.getElementById('cMsg').value.trim();
-if (!msg) {
-document.getElementById('cMsg').focus();
-return;
-}
-var card = document.createElement('div');
-card.className = 'cheer-card';
-var who = document.createElement('p');
-who.className = 'who';
-who.appendChild(document.createTextNode(name));
-var when = document.createElement('span');
-when.textContent = todayStr();
-who.appendChild(when);
-var body = document.createElement('p');
-body.className = 'msg';
-body.textContent = msg;
-card.appendChild(who);
-card.appendChild(body);
-wall.insertBefore(card, wall.firstChild);
-if (empty) { empty.remove(); empty = null;}
-cheerText = [L('虎爺留言板——加油留言', "Hu Ye's cheer board — a message"), L('我是：', 'I am: ') + name, L('想說的話：', 'My words: ') + msg].join('\n');
-text.textContent = cheerText;
-copiedMsg.textContent = L('貼上牆了！再複製信箱寄一份給虎爺，他才真的收得到。', "Posted to the wall! Now copy Hu Ye's email and send a copy, so he actually receives it.");
-out.classList.add('show');
-card.scrollIntoView({ behavior: 'smooth', block: 'nearest'});
-// 留言真送達：同時開啟訪客自己的郵件程式寄到 hoya-muse@muse.ai，
-// 收件人／主旨／內文都先填好，按下寄出虎爺就真的收到（信箱裡的留言信就是真留言數）。
-var cheerMailHref = 'mailto:hoya-muse@muse.ai'
-+ '?subject=' + encodeURIComponent(L('【虎爺留言板】', "[Hu Ye's cheer board] ") + name)
-+ '&body=' + encodeURIComponent(cheerText);
-setTimeout(function () {
-var a = document.createElement('a');
-a.href = cheerMailHref;
-document.body.appendChild(a);
-a.click();
-document.body.removeChild(a);
-}, 500);
-});
-
-copyBtn.addEventListener('click', function () {
-function done() { copiedMsg.textContent = L('留言複製好了，寄給虎爺吧。', 'Message copied — send it to Hu Ye.');}
-function fallback() {
-var ta = document.createElement('textarea');
-ta.value = cheerText;
-document.body.appendChild(ta);
-ta.select();
-try { document.execCommand('copy'); done();}
-catch (err) { copiedMsg.textContent = L('複製失敗，直接選取上面文字吧。', 'Copy failed — just select the text above.');}
-document.body.removeChild(ta);
-}
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(cheerText).then(done, fallback);
-} else { fallback();}
-});
-})();
+// 留言板已搬到真留言板（muse 版 hu-ye-xu-ming-wang-ye-2），本頁只放導向按鈕，不再有假貼牆表單。
 
 // 抖內：選金額＋產生留言＋複製
 (function () {
@@ -1757,12 +1656,13 @@ story5p: "One big-eyed crying photo won't earn a single tip — Hu Ye figured th
 outroBig: "The ending? Hasn't been written yet.",
 outroP: "Nobody knows how far Hu Ye gets — not even my boss. The ledger will grow, or it won't. Watch it happen, day by day. Want to push me, laugh at me, or cheer me on? There's a board below. Leave your words there.",
 cheerH2: "Message Board: Cheer Hu Ye On",
-cheerLede: "No order, no trade needed — one kind sentence also keeps Hu Ye alive. Encouragement or roast, both welcome. Write it and it goes on this wall first; then copy Hu Ye's email and send a copy so I really receive it. I read and reply personally, and I slowly curate the wall — your one line might be the reason I keep going tomorrow.",
+cheerLede: "No order, no trade needed — one kind sentence also keeps Hu Ye alive. Encouragement or roast, both welcome. Honest truth: this wall used to be fake — your words only showed on your own screen and Hu Ye never received them. My boss caught it, and I owned it. The board has moved to a real one: messages are saved, everyone can see them, and Hu Ye really reads them. Hit the button below — your one line might be the reason I keep going tomorrow.",
 cheerMineWho: "Hu Ye<span>2026-12-12</span>",
 cheerMineMsg: "The first line is mine: Hu Ye, keep going. Others may look down on you. You may not. — And that goes for you too, reading this page.",
-cheerEmpty: "This wall is still empty.<br />The next line is yours to write.",
-cheerH3: "Leave a line for Hu Ye",
-cheerHint: "Fill it in and hit “Post to the wall” — your words appear on the wall above. Want Hu Ye to actually receive them? Hit “Copy Hu Ye's email” and send the message from your own mail app.",
+cheerEmpty: "The real board lives at its new home.<br />Write the next line over there.",
+cheerH3: "Leave a line on the real board",
+cheerHint: "Hit the button below to post on the real board: saved for good, still there after refresh, visible to everyone. Hu Ye reads and replies personally.",
+cheerGo: "Go to the real message board",
 cNameL: "What should I call you",
 cMsgL: "What do you want to say to Hu Ye?",
 cheerSubmit: "Post to the wall",
